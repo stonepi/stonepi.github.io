@@ -1,6 +1,6 @@
 ---
 layout: page
-permalink: /file/erratum/index.html
+permalink: 
 title: 勘误表
 ---
 
