@@ -8,7 +8,7 @@ layout: page
 
 <img title="" src="./images/shipi.jpg" alt="" class="floatpic" width="360" height="480">
 
-Welcome to **Shi Pi**'s homepage. [[中文版本](/file/index-zh/)]
+Welcome to **Shi Pi**'s homepage. [[中文版本](/file/index-zh/)] &nbsp; [Literature search](/literature/?lang=en)
 
 I am a professor in the Institute of Theoretical Physics, Chinese Academy of Sciences (ITP-CAS). My research interests are cosmology and gravity, including but not limited to string inflation, inflation model building, the generation and evolution of cosmological perturbations, (p)reheating, cosmic microwave background radiation anisotropies, dark energy, as well as the gravitational wave astronomy/cosmology. I also serve in the editorial board for *JCAP*, *Chinese Physics C*, and *Symmetry*. 
 

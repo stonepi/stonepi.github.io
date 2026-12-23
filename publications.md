@@ -9,6 +9,8 @@ title: Publications
 
 <span style="color:red;">For a full list of my papers, check [inspirehep](https://inspirehep.net/authors/1060905#with-citation-summary), [adsabs](https://ui.adsabs.harvard.edu/search/filter_author_facet_hier_fq_author=AND&filter_author_facet_hier_fq_author=author_facet_hier%3A%221%2FPi%2C%20S%2FPi%2C%20Shi%22&filter_author_facet_hier_fq_author=author_facet_hier%3A%220%2FPi%2C%20S%22&fq=%7B!type%3Daqp%20v%3D%24fq_author%7D&fq_author=(author_facet_hier%3A%221%2FPi%2C%20S%2FPi%2C%20Shi%22%20AND%20author_facet_hier%3A%220%2FPi%2C%20S%22)&p_=0&q=%20author%3A%22pi%2C%20shi%22&sort=date%20desc%2C%20bibcode%20desc), or [Google scholar](https://scholar.google.com/citations?hl=zh-CN&user=0rYNXDYAAAAJ).</span>
 
+[Search the cosmology and gravitation literature index](/literature/?lang=en)
+
 ## Selected Papers
 
 1. <span style="color:blue;">*Observable Gravitational Wave Strain at Second Order*</span>,<br>Guillem Domènech, **Shi Pi**, Ao Wang. <br>Published in: [Phys.Rev.Lett. 136 (2026) 22, 221402](https://doi.org/10.1103/pwbs-xwrh); arXiv: [2512.15704](https://arxiv.org/abs/2512.15704).

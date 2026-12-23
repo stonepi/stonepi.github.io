@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>文献索引 · Shi Pi</title>
+  <meta name="description" content="Search papers in cosmology, gravitational physics and the early universe by title, author, arXiv ID or DOI. 宇宙学与引力物理文献检索。">
+  <link rel="stylesheet" href="./literature.css">
+  <script src="./literature.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a href="/" id="home" aria-label="Shi Pi"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 8H2m6-6L2 8l6 6"/></svg> SHI PI</a>
+      <span class="divider">/</span><span class="brand">RESEARCH LIBRARY</span>
+      <button id="lang" type="button">English</button>
+    </div>
+    <div class="titlebar"><h1 id="title">文献索引</h1><span id="summary"></span></div>
+    <section id="tools" aria-label="Search">
+      <label class="find">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input id="query" type="search" aria-label="检索文献" placeholder="题名、作者、关键词、arXiv 或 DOI" autocomplete="off" spellcheck="false">
+      </label>
+      <select id="year" aria-label="年份"><option value="">全部年份</option></select>
+      <select id="sort" aria-label="排序"><option value="new">年份降序</option><option value="old">年份升序</option><option value="title">题名 A–Z</option></select>
+    </section>
+    <nav id="subjects" aria-label="研究主题"></nav>
+  </header>
+  <main>
+    <div class="status"><span id="count" role="status">正在加载文献…</span><button id="clear" type="button">重置筛选</button></div>
+    <noscript>请启用 JavaScript 检索论文。 Enable JavaScript to search the index.</noscript>
+    <section id="results" aria-label="检索结果"></section>
+    <div class="pager" hidden>
+      <button id="prev" type="button">← 上一页</button>
+      <span id="page"></span>
+      <button id="next" type="button">下一页 →</button>
+    </div>
+    <footer><span id="note"></span><a id="back" href="#top">返回顶部 ↑</a></footer>
+  </main>
+  <dialog id="citation"><div><strong>BibTeX</strong><button type="button" id="close" aria-label="Close">×</button></div><textarea id="code" aria-label="BibTeX" readonly rows="10"></textarea><button type="button" id="copy">复制</button></dialog>
+</body>
+</html>
