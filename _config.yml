@@ -1,4 +1,5 @@
 title: Shi Pi
+title_zh: 皮石
 description: Early Universe Group in ITP-CAS
 # tagline: Here is personal website of Hanlin Cai. Powered by Jekyll, based on the Minimal Mistakes theme.
 # description: Two roads diverged in woods, I took the one less traveled by.
@@ -59,26 +60,42 @@ analytics:
 # https://ssl.bing.com/webmaster/configure/verify/ownership Option 2 content= goes here
 # bing_verify: ""
 
-# Links to include in top navigation
-# For external links add external: true
+# Navigation. Entries without a separate Chinese URL share one page.
 links:
   - title: About Me
+    title_zh: 关于我
     url: /
+    url_zh: /file/index-zh/
   - title: Group
+    title_zh: 研究团队
     url: /group/
+    url_zh: /file/group-zh/
   - title: Fundings
+    title_zh: 基金项目
     url: /fundings/
+    url_zh: /file/fundings-zh/
   - title: Publications
+    title_zh: 发表论文
     url: /publications/
+  - title: Literature
+    title_zh: 文献列表
+    url: /literature/?lang=en
+    url_zh: /literature/?lang=zh
   - title: Conferences
+    title_zh: 学术会议
     url: /conferences/
   - title: Hobbies
+    title_zh: 兴趣爱好
     url: /hobbies/
+    url_zh: /file/hobbies-zh/
   - title: Books
+    title_zh: 藏书
     url: /books/
   - title: Archive
+    title_zh: 归档
     url: /archive/
   - title: Contact
+    title_zh: 联系方式
     url: /contact/
 
 # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones

@@ -1,17 +1,52 @@
-<div class="navigation-wrapper">
-	<div class="site-name">
-		<a href="{{ site.url }}" style="font-size: 2em;">{{ site.title }}</a>
-	</div><!-- /.site-name -->
-  {% capture url %}{{ page.url | remove:'index.html' }}{% endcapture %}
-	<div class="top-navigation">
-		<nav role="navigation" itemscope itemtype="http://schema.org/SiteNavigationElement">
-		    <ul>
-		        {% for link in site.links %}
-            <li><a href="{{ site.url }}{{ link.url }}" {% if url == link.url %}class="top-navigation-current"{% endif %}>{{ link.title }}</a></li>
-		        {% endfor %}
-		    </ul>
-		</nav>
-	</div><!-- /.top-navigation -->
-</div><!-- /.navigation-wrapper -->
+{% assign current_path = page.url | remove: 'index.html' %}
+{% assign nav_lang = 'en' %}
+{% if page.lang == 'zh' or current_path contains '-zh/' or current_path == '/file/erratum/' %}
+  {% assign nav_lang = 'zh' %}
+{% elsif current_path contains '/essays/' %}
+  {% unless current_path contains '_en/' %}{% assign nav_lang = 'zh' %}{% endunless %}
+{% endif %}
+{% assign first_link = site.links | first %}
+{% assign current_link = site.links | where: 'url', current_path | first %}
+{% assign shared_nav = false %}
+{% if current_link and current_link.url_zh == nil %}
+  {% assign shared_nav = true %}
+{% endif %}
 
-<!-- Lastly modified by Shi Pi in 2024/10/24. Adjust the font size of the site title. -->
+<div class="navigation-wrapper" lang="{{ nav_lang }}">
+  <div class="site-name">
+    <a href="{{ site.url }}{% if nav_lang == 'zh' %}{{ first_link.url_zh }}{% endif %}" style="font-size: 2em;"
+       {% if shared_nav %}data-zh-title="{{ site.title_zh }}" data-zh-href="{{ first_link.url_zh }}"{% endif %}>{% if nav_lang == 'zh' %}{{ site.title_zh }}{% else %}{{ site.title }}{% endif %}</a>
+  </div>
+  <div class="top-navigation">
+    <nav role="navigation" itemscope itemtype="http://schema.org/SiteNavigationElement">
+      <ul>
+        {% for link in site.links %}
+          {% assign shared_url = link.url | append: '?lang=zh' %}
+          {% assign zh_url = link.url_zh | default: shared_url %}
+          {% assign label = link.title %}
+          {% assign target = link.url %}
+          {% if nav_lang == 'zh' %}
+            {% assign label = link.title_zh %}
+            {% assign target = zh_url %}
+          {% endif %}
+          <li><a href="{{ site.url }}{{ target }}"
+            {% if shared_nav %}data-zh-title="{{ link.title_zh }}" data-zh-href="{{ zh_url }}"{% endif %}
+            {% if current_path == link.url or current_path == link.url_zh %}class="top-navigation-current" aria-current="page"{% endif %}>{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</div>
+{% if shared_nav %}
+<!-- Keep the Chinese menu when visiting a page with a single shared URL. -->
+<script>
+  if (new URLSearchParams(location.search).get('lang') === 'zh') {
+    const menu = document.querySelector('.navigation-wrapper');
+    menu.lang = 'zh';
+    menu.querySelectorAll('[data-zh-href]').forEach(link => {
+      link.textContent = link.dataset.zhTitle;
+      link.href = link.dataset.zhHref;
+    });
+  }
+</script>
+{% endif %}
